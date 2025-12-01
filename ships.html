@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Armada Kapal - RoRo Ferry</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav class="container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-ship"></i>
+          <span>RoRo Ferry</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="ships.html">Armada Kapal</a></li>
+          <li><a href="booking.html">Pesan Tiket</a></li>
+          <li><a href="index.html#contact">Kontak</a></li>
+          <li>
+            <a
+              href="booking.html"
+              class="btn btn-primary"
+              style="padding: 0.5rem 2rem; margin: 0.5rem 0; color: white"
+              >Pesan Sekarang</a
+            >
+          </li>
+        </ul>
+        <button class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Armada Kapal Kami</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Armada Kapal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ships List -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pilih Kapal Favorit Anda</h2>
+          <p>
+            Semua armada kapal kami terawat dengan baik dan dilengkapi fasilitas
+            modern untuk kenyamanan perjalanan
+          </p>
+        </div>
+        <div class="ships-grid" id="allShips">
+          <!-- Ships will be loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <i class="fas fa-ship"></i>
+              <span>RoRo Ferry</span>
+            </a>
+            <p>
+              Penyedia layanan penyeberangan terpercaya dengan armada kapal
+              modern dan pelayanan terbaik.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="ships.html">Armada Kapal</a></li>
+              <li><a href="booking.html">Pesan Tiket</a></li>
+              <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="#">Penyeberangan Reguler</a></li>
+              <li><a href="#">Charter Kapal</a></li>
+              <li><a href="#">Cargo & Logistik</a></li>
+              <li><a href="#">Paket Wisata</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Kontak</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Pelabuhan Merak, Banten
+              </li>
+              <li><i class="fas fa-phone"></i> (021) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@roroferry.id</li>
+              <li><i class="fas fa-clock"></i> 24/7 Layanan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 RoRo Ferry. All rights reserved.</p>
+          <p>
+            Made with <i class="fas fa-heart" style="color: var(--gold)"></i> in
+            Indonesia
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

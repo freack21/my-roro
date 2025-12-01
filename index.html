@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoRo Ferry - Penyeberangan Terpercaya</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav class="container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-ship"></i>
+          <span>RoRo Ferry</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="ships.html">Armada Kapal</a></li>
+          <li><a href="booking.html">Pesan Tiket</a></li>
+          <li><a href="#contact">Kontak</a></li>
+          <li>
+            <a
+              href="booking.html"
+              class="btn btn-primary"
+              style="padding: 0.5rem 2rem; margin: 0.5rem 0; color: white"
+              >Pesan Sekarang</a
+            >
+          </li>
+        </ul>
+        <button class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Penyeberangan <span>Aman & Nyaman</span> Antar Pulau</h1>
+            <p>
+              Nikmati perjalanan laut yang menyenangkan dengan armada kapal
+              ferry modern kami. Pelayanan terbaik untuk perjalanan Anda.
+            </p>
+            <div class="hero-buttons">
+              <a href="booking.html" class="btn btn-gold btn-lg">
+                <i class="fas fa-ticket"></i> Pesan Tiket
+              </a>
+              <a href="ships.html" class="btn btn-secondary btn-lg">
+                <i class="fas fa-ship"></i> Lihat Armada
+              </a>
+            </div>
+          </div>
+          <div class="quick-booking">
+            <h3><i class="fas fa-calendar-check"></i> Cari Jadwal</h3>
+            <form id="quickBookingForm">
+              <div class="form-group">
+                <label for="route">Rute Perjalanan</label>
+                <select id="route" required>
+                  <option value="">Pilih Rute</option>
+                  <option value="merak-bakauheni">Merak - Bakauheni</option>
+                  <option value="bakauheni-merak">Bakauheni - Merak</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date">Tanggal</label>
+                  <input type="date" id="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="time">Waktu</label>
+                  <select id="time" required>
+                    <option value="">Pilih Waktu</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="passengers">Penumpang</label>
+                  <input
+                    type="number"
+                    id="passengers"
+                    min="1"
+                    value="1"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="vehicleType">Kendaraan</label>
+                  <select id="vehicleType">
+                    <option value="">Tanpa Kendaraan</option>
+                    <option value="motorcycle">Motor</option>
+                    <option value="car">Mobil</option>
+                    <option value="truck">Truk</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                <i class="fas fa-search"></i> Cari Kapal
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Mengapa Memilih Kami?</h2>
+          <p>
+            Kami berkomitmen memberikan layanan penyeberangan terbaik untuk
+            kenyamanan perjalanan Anda
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Keamanan Terjamin</h4>
+            <p>
+              Standar keselamatan internasional dengan peralatan modern dan crew
+              berpengalaman
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h4>Tepat Waktu</h4>
+            <p>
+              Jadwal keberangkatan yang teratur dan tepat waktu setiap harinya
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-couch"></i>
+            </div>
+            <h4>Kenyamanan Premium</h4>
+            <p>
+              Fasilitas lengkap dengan kursi nyaman, AC, dan berbagai kelas
+              pilihan
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <h4>Harga Terjangkau</h4>
+            <p>
+              Harga kompetitif dengan berbagai pilihan kelas sesuai budget Anda
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ships Preview Section -->
+    <section class="section" style="background: var(--white)">
+      <div class="container">
+        <div class="section-header">
+          <h2>Armada Kapal Kami</h2>
+          <p>
+            Kapal-kapal modern dengan perawatan terbaik siap mengantar
+            perjalanan Anda
+          </p>
+        </div>
+        <div class="ships-grid" id="shipsPreview">
+          <!-- Ships will be loaded dynamically -->
+        </div>
+        <div style="text-align: center; margin-top: 40px">
+          <a href="ships.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-ship"></i> Lihat Semua Armada
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section
+      class="section"
+      style="
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        text-align: center;
+      "
+    >
+      <div class="container">
+        <h2 style="color: var(--white); font-size: 2.5rem; margin-bottom: 20px">
+          Siap Untuk Berlayar?
+        </h2>
+        <p
+          style="
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+          "
+        >
+          Pesan tiket sekarang dan nikmati perjalanan laut yang tak terlupakan
+          bersama kami
+        </p>
+        <a href="booking.html" class="btn btn-gold btn-lg">
+          <i class="fas fa-ticket"></i> Pesan Tiket Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <i class="fas fa-ship"></i>
+              <span>RoRo Ferry</span>
+            </a>
+            <p>
+              Penyedia layanan penyeberangan terpercaya dengan armada kapal
+              modern dan pelayanan terbaik untuk kenyamanan perjalanan Anda.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="ships.html">Armada Kapal</a></li>
+              <li><a href="booking.html">Pesan Tiket</a></li>
+              <li><a href="#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="#">Penyeberangan Reguler</a></li>
+              <li><a href="#">Charter Kapal</a></li>
+              <li><a href="#">Cargo & Logistik</a></li>
+              <li><a href="#">Paket Wisata</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Kontak</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Pelabuhan Merak, Banten
+              </li>
+              <li><i class="fas fa-phone"></i> (021) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@roroferry.id</li>
+              <li><i class="fas fa-clock"></i> 24/7 Layanan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 RoRo Ferry. All rights reserved.</p>
+          <p>
+            Made with <i class="fas fa-heart" style="color: var(--gold)"></i> in
+            Indonesia
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

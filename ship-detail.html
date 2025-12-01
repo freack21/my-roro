@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Kapal - RoRo Ferry</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav class="container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-ship"></i>
+          <span>RoRo Ferry</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="ships.html">Armada Kapal</a></li>
+          <li><a href="booking.html">Pesan Tiket</a></li>
+          <li><a href="index.html#contact">Kontak</a></li>
+          <li>
+            <a
+              href="booking.html"
+              class="btn btn-primary"
+              style="padding: 0.5rem 2rem; margin: 0.5rem 0; color: white"
+              >Pesan Sekarang</a
+            >
+          </li>
+        </ul>
+        <button class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 id="shipName">Detail Kapal</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <i class="fas fa-chevron-right"></i>
+          <a href="ships.html">Armada Kapal</a>
+          <i class="fas fa-chevron-right"></i>
+          <span id="breadcrumbShipName">Detail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ship Detail -->
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="ship-detail">
+          <div class="ship-main-content">
+            <div class="ship-gallery">
+              <img id="shipImage" src="" alt="Kapal" />
+            </div>
+            <div
+              style="
+                background: var(--white);
+                border-radius: var(--radius-lg);
+                padding: 30px;
+                margin-top: 30px;
+                box-shadow: var(--shadow);
+              "
+            >
+              <h3 style="color: var(--primary-dark); margin-bottom: 20px">
+                <i class="fas fa-info-circle" style="color: var(--gold)"></i>
+                Tentang Kapal
+              </h3>
+              <p
+                id="shipDescription"
+                style="color: var(--text-light); line-height: 1.8"
+              ></p>
+
+              <h3 style="color: var(--primary-dark); margin: 30px 0 20px">
+                <i class="fas fa-star" style="color: var(--gold)"></i> Fasilitas
+              </h3>
+              <div class="facilities-list" id="facilitiesList"></div>
+            </div>
+          </div>
+          <div class="ship-info">
+            <h2 id="shipTitle"></h2>
+            <div class="route-badge" id="shipRoute">
+              <i class="fas fa-route"></i>
+              <span></span>
+            </div>
+            <div class="info-list">
+              <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>Durasi Perjalanan</span>
+                <strong id="shipDuration"></strong>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-users"></i>
+                <span>Kapasitas Penumpang</span>
+                <strong id="shipPassengers"></strong>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-car"></i>
+                <span>Kapasitas Kendaraan</span>
+                <strong id="shipVehicles"></strong>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-motorcycle"></i>
+                <span>Kapasitas Motor</span>
+                <strong id="shipMotorcycles"></strong>
+              </div>
+            </div>
+            <div class="price-box">
+              <div class="label">Harga mulai dari</div>
+              <div class="amount" id="shipPrice"></div>
+            </div>
+            <h4 style="color: var(--primary-dark); margin-bottom: 15px">
+              Daftar Harga:
+            </h4>
+            <div id="priceList" style="margin-bottom: 20px"></div>
+            <button
+              class="btn btn-gold btn-lg"
+              style="width: 100%"
+              onclick="bookThisShip()"
+            >
+              <i class="fas fa-ticket"></i> Pesan Kapal Ini
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>
+            <i class="fas fa-ticket" style="color: var(--gold)"></i> Form
+            Pemesanan
+          </h3>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="booking-summary">
+            <h4>
+              <i class="fas fa-ship"></i> <span id="modalShipName"></span>
+            </h4>
+            <div class="summary-item">
+              <span>Rute</span>
+              <strong id="modalRoute"></strong>
+            </div>
+          </div>
+          <form id="detailBookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="modalDate">Tanggal Keberangkatan</label>
+                <input type="date" id="modalDate" required />
+              </div>
+              <div class="form-group">
+                <label for="modalTime">Waktu</label>
+                <select id="modalTime" required></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="modalClass">Kelas Tiket</label>
+              <select id="modalClass" required>
+                <option value="economy">Ekonomi</option>
+                <option value="business">Bisnis</option>
+                <option value="vip">VIP</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="modalPassengers">Jumlah Penumpang</label>
+                <input
+                  type="number"
+                  id="modalPassengers"
+                  min="1"
+                  value="1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="modalVehicle">Kendaraan</label>
+                <select id="modalVehicle">
+                  <option value="">Tanpa Kendaraan</option>
+                  <option value="motorcycle">Motor</option>
+                  <option value="car">Mobil</option>
+                  <option value="truck">Truk</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="modalName">Nama Lengkap</label>
+              <input
+                type="text"
+                id="modalName"
+                placeholder="Masukkan nama lengkap"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="modalPhone">Nomor Telepon</label>
+              <input
+                type="tel"
+                id="modalPhone"
+                placeholder="08xxxxxxxxxx"
+                required
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">
+            Batal
+          </button>
+          <button class="btn btn-gold" onclick="confirmBooking()">
+            <i class="fas fa-check"></i> Konfirmasi Pemesanan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+      <div class="modal">
+        <div class="modal-body">
+          <div class="success-content">
+            <div class="success-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <h4>Pemesanan Berhasil!</h4>
+            <p>
+              Tiket Anda telah berhasil dipesan. Silakan simpan kode booking
+              berikut:
+            </p>
+            <div class="booking-code" id="bookingCode"></div>
+            <p style="margin-top: 20px; font-size: 0.9rem">
+              Detail pemesanan akan dikirim ke nomor telepon Anda
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content: center">
+          <button class="btn btn-primary" onclick="closeSuccessModal()">
+            <i class="fas fa-home"></i> Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <i class="fas fa-ship"></i>
+              <span>RoRo Ferry</span>
+            </a>
+            <p>
+              Penyedia layanan penyeberangan terpercaya dengan armada kapal
+              modern.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="ships.html">Armada Kapal</a></li>
+              <li><a href="booking.html">Pesan Tiket</a></li>
+              <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="#">Penyeberangan Reguler</a></li>
+              <li><a href="#">Charter Kapal</a></li>
+              <li><a href="#">Cargo & Logistik</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Kontak</h4>
+            <ul>
+              <li><i class="fas fa-map-marker-alt"></i> Pelabuhan Merak</li>
+              <li><i class="fas fa-phone"></i> (021) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@roroferry.id</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 RoRo Ferry. All rights reserved.</p>
+          <p>
+            Made with <i class="fas fa-heart" style="color: var(--gold)"></i> in
+            Indonesia
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ship-detail.js"></script>
+  </body>
+</html>
